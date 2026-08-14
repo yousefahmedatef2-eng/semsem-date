@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>For Semsem ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, #ffdce9, transparent 35%),
+        radial-gradient(circle at 80% 80%, #ddd9ff, transparent 35%),
+        linear-gradient(135deg, #fff5f8, #f7f5ff);
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      overflow: hidden;
+      color: #332832;
+    }
+
+    /* Floating hearts */
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear infinite;
+      opacity: .6;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: .7;
+      }
+
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Main Card */
+
+    .card {
+      width: min(92%, 600px);
+
+      padding: 50px 35px;
+
+      text-align: center;
+
+      background: rgba(255,255,255,.75);
+
+      backdrop-filter: blur(20px);
+
+      border-radius: 30px;
+
+      border: 1px solid rgba(255,255,255,.8);
+
+      box-shadow:
+        0 30px 80px rgba(70,40,70,.18);
+
+      position: relative;
+
+      z-index: 2;
+
+      animation: appear 1s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .small {
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #9d7188;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(45px, 9vw, 75px);
+      font-weight: 500;
+    }
+
+    .name {
+      color: #c85b82;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: #d98aa5;
+      margin: 25px auto;
+    }
+
+    .message {
+      max-width: 480px;
+      margin: auto;
+
+      font-size: 17px;
+      line-height: 1.9;
+
+      color: #655a64;
+    }
+
+    .date-box {
+      margin: 30px auto;
+
+      padding: 18px;
+
+      border-radius: 18px;
+
+      background: rgba(255,240,246,.75);
+
+      border: 1px solid rgba(216,137,165,.2);
+    }
+
+    .date-box span {
+      display: block;
+
+      font-size: 11px;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+
+      color: #a06c83;
+
+      margin-bottom: 7px;
+    }
+
+    .date-box strong {
+      font-size: 19px;
+
+      font-weight: 500;
+
+      color: #4b3945;
+    }
+
+    .question {
+      font-family: Georgia, serif;
+
+      font-size: 27px;
+
+      margin: 28px 0 20px;
+    }
+
+    /* Buttons */
+
+    .buttons {
+      display: flex;
+
+      justify-content: center;
+
+      gap: 15px;
+    }
+
+    button {
+      border: none;
+
+      padding: 14px 30px;
+
+      border-radius: 999px;
+
+      font-size: 16px;
+
+      font-family: inherit;
+
+      cursor: pointer;
+
+      transition: .25s ease;
+    }
+
+    #openProposal {
+      background: #c85b82;
+
+      color: white;
+
+      box-shadow: 0 10px 25px rgba(200,91,130,.25);
+    }
+
+    #openProposal:hover {
+      transform: translateY(-3px);
+    }
+
+
+    /* =========================
+       PROPOSAL POPUP
+    ========================= */
+
+    .overlay {
+      position: fixed;
+
+      inset: 0;
+
+      background: rgba(25,15,25,.45);
+
+      backdrop-filter: blur(8px);
+
+      display: none;
+
+      justify-content: center;
+
+      align-items: center;
+
+      z-index: 100;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .proposal {
+      width: min(90%, 460px);
+
+      padding: 45px 30px;
+
+      text-align: center;
+
+      background: rgba(255,255,255,.96);
+
+      border-radius: 28px;
+
+      box-shadow:
+        0 30px 100px rgba(0,0,0,.25);
+
+      position: relative;
+
+      transition:
+        left .25s ease,
+        top .25s ease,
+        transform .25s ease;
+
+      animation: popupIn .5s ease;
+    }
+
+    @keyframes popupIn {
+      from {
+        opacity: 0;
+
+        transform: scale(.7);
+      }
+
+      to {
+        opacity: 1;
+
+        transform: scale(1);
+      }
+    }
+
+    .ring {
+      font-size: 65px;
+
+      margin-bottom: 15px;
+
+      animation: ringFloat 2s ease-in-out infinite;
+    }
+
+    @keyframes ringFloat {
+      0%,100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      50% {
+        transform: translateY(-8px) rotate(5deg);
+      }
+    }
+
+    .proposal h2 {
+      font-family: Georgia, serif;
+
+      font-size: clamp(32px, 7vw, 48px);
+
+      font-weight: 500;
+
+      color: #c85b82;
+
+      margin-bottom: 10px;
+    }
+
+    .proposal p {
+      color: #756773;
+
+      font-size: 16px;
+
+      margin-bottom: 25px;
+
+      line-height: 1.7;
+    }
+
+    .proposal-buttons {
+      display: flex;
+
+      justify-content: center;
+
+      gap: 12px;
+    }
+
+    #yes {
+      background: #c85b82;
+
+      color: white;
+
+      min-width: 120px;
+
+      box-shadow:
+        0 10px 25px rgba(200,91,130,.25);
+    }
+
+    #yes:hover {
+      transform: scale(1.06);
+    }
+
+    #no {
+      background: #f5eef2;
+
+      color: #806b76;
+
+      min-width: 120px;
+    }
+
+
+    /* =========================
+       SUCCESS
+    ========================= */
+
+    .success {
+      display: none;
+
+      text-align: center;
+    }
+
+    .success.show {
+      display: block;
+
+      animation: appear .7s ease;
+    }
+
+    .success .big-heart {
+      font-size: 75px;
+
+      animation: heartbeat 1s infinite;
+
+      margin-bottom: 15px;
+    }
+
+    @keyframes heartbeat {
+      0%,100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    .success h2 {
+      font-family: Georgia, serif;
+
+      font-size: 45px;
+
+      font-weight: 500;
+
+      color: #c85b82;
+
+      margin-bottom: 15px;
+    }
+
+    .success p {
+      color: #655a64;
+
+      font-size: 17px;
+
+      line-height: 1.8;
+    }
+
+    .signature {
+      margin-top: 25px;
+
+      font-family: Georgia, serif;
+
+      font-size: 20px;
+
+      color: #473944;
+    }
+
+
+    /* Mobile */
+
+    @media(max-width:500px) {
+
+      .card {
+        padding: 40px 22px;
+      }
+
+      .message {
+        font-size: 15px;
+      }
+
+      .question {
+        font-size: 24px;
+      }
+
+      .proposal {
+        padding: 38px 20px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- Floating Hearts -->
+
+  <div class="hearts" id="hearts"></div>
+
+
+  <!-- Main Website -->
+
+  <main class="card">
+
+    <div id="invitation">
+
+      <div class="small">
+        A little question for
+      </div>
+
+      <h1>
+        <span class="name">Assmaa</span> ❤️
+      </h1>
+
+      <div class="divider"></div>
+
+      <p class="message">
+
+        I don't need a special reason to want to spend time with you...
+        but I thought you deserved a special invitation.
+
+        <br><br>
+
+        So, Semsem...
+
+        I'd really love to take you on a date.
+
+        Just Us having fun together. ✨
+
+      </p>
+
+
+      <!-- <div class="date-box">
+
+        <span>
+          The plan
+        </span>
+
+        <strong>
+          One date · One surprise · Just us
+        </strong>
+
+      </div> -->
+
+
+      <div class="question">
+
+        Ready for one little question? 👀
+
+      </div>
+
+
+      <div class="buttons">
+
+        <button id="openProposal">
+          Open it ❤️
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- Success -->
+
+    <div class="success" id="success">
+
+      <div class="big-heart">
+        ❤️
+      </div>
+
+      <h2>
+        SHE SAID YES!
+      </h2>
+
+      <p>
+
+        Well...
+
+        I guess we're getting married soon inshallah. 😂❤️
+
+        <br><br>
+
+        I love you, Habebti.
+
+        <br>
+
+        And I can't wait for everything
+        that's waiting for us inshallah.
+
+      </p>
+
+      <div class="signature">
+        — Yousef 💍
+      </div>
+
+    </div>
+
+  </main>
+
+
+
+  <!-- Proposal Popup -->
+
+  <div class="overlay" id="overlay">
+
+    <div class="proposal" id="proposal">
+
+      <div class="ring">
+        💍
+      </div>
+
+      <h2>
+        Will You Marry Me?
+      </h2>
+
+      <p>
+        Semsem... ❤️
+        <br>
+        <!-- I have one very important question for you. -->
+      </p>
+
+
+      <div class="proposal-buttons">
+
+        <button id="yes">
+          YES 💍
+        </button>
+
+        <button id="no">
+          NO 🙈
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <script>
+
+    /* =========================
+       FLOATING HEARTS
+    ========================= */
+
+    const hearts = document.getElementById("hearts");
+
+    const symbols = [
+      "❤️",
+      "💕",
+      "♡",
+      "✨"
+    ];
+
+    for(let i = 0; i < 30; i++){
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      heart.innerHTML =
+        symbols[
+          Math.floor(
+            Math.random() * symbols.length
+          )
+        ];
+
+      heart.style.left =
+        Math.random() * 100 + "%";
+
+      heart.style.fontSize =
+        (12 + Math.random() * 20) + "px";
+
+      heart.style.animationDuration =
+        (5 + Math.random() * 6) + "s";
+
+      heart.style.animationDelay =
+        Math.random() * 8 + "s";
+
+      hearts.appendChild(heart);
+
+    }
+
+
+
+    /* =========================
+       OPEN PROPOSAL
+    ========================= */
+
+    const openProposal =
+      document.getElementById("openProposal");
+
+    const overlay =
+      document.getElementById("overlay");
+
+    const proposal =
+      document.getElementById("proposal");
+
+
+    openProposal.addEventListener("click", () => {
+
+      overlay.classList.add("show");
+
+    });
+
+
+
+    /* =========================
+       NO BUTTON
+       MOVE POPUP
+    ========================= */
+
+    const noButton =
+      document.getElementById("no");
+
+
+    noButton.addEventListener("click", () => {
+
+      movePopup();
+
+    });
+
+
+    function movePopup(){
+
+      const padding = 15;
+
+      const popupWidth =
+        proposal.offsetWidth;
+
+      const popupHeight =
+        proposal.offsetHeight;
+
+
+      const maxX =
+        window.innerWidth -
+        popupWidth -
+        padding;
+
+
+      const maxY =
+        window.innerHeight -
+        popupHeight -
+        padding;
+
+
+      const randomX =
+        Math.max(
+          padding,
+          Math.random() * maxX
+        );
+
+
+      const randomY =
+        Math.max(
+          padding,
+          Math.random() * maxY
+        );
+
+
+      proposal.style.position = "fixed";
+
+      proposal.style.left =
+        randomX + "px";
+
+      proposal.style.top =
+        randomY + "px";
+
+      proposal.style.transform =
+        "scale(.96)";
+
+      setTimeout(() => {
+
+        proposal.style.transform =
+          "scale(1)";
+
+      }, 150);
+
+    }
+
+
+
+    /* =========================
+       YES
+    ========================= */
+
+    const yesButton =
+      document.getElementById("yes");
+
+
+    yesButton.addEventListener("click", () => {
+
+      overlay.classList.remove("show");
+
+      document
+        .getElementById("invitation")
+        .style.display = "none";
+
+      document
+        .getElementById("success")
+        .classList.add("show");
+
+
+      celebrate();
+
+    });
+
+
+
+    /* =========================
+       CELEBRATION
+    ========================= */
+
+    function celebrate(){
+
+      for(let i = 0; i < 60; i++){
+
+        setTimeout(() => {
+
+          const heart =
+            document.createElement("div");
+
+          heart.className = "heart";
+
+          heart.innerHTML =
+            Math.random() > .3
+              ? "❤️"
+              : "💍";
+
+          heart.style.left =
+            Math.random() * 100 + "%";
+
+          heart.style.bottom =
+            "-30px";
+
+          heart.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+          heart.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
+
+          hearts.appendChild(heart);
+
+        }, i * 50);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
